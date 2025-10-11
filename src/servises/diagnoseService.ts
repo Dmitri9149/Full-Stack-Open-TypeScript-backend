@@ -1,4 +1,4 @@
-import diagnoseData from '../../data/diagnoses.json';
+import diagnoseData from '../../data/diagnoses.json' with {type: "json"};
 
 const getDiagnoses = () => {
   return diagnoseData;
