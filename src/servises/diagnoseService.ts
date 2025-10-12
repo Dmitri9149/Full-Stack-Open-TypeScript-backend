@@ -4,7 +4,7 @@ import { Diagnosis } from '../types.js';
 const diagnoses: Diagnosis[] = diagnoseData;
 
 
-const getDiagnoses = () => {
+const getDiagnoses = (): Diagnosis[] => {
   return diagnoses;
 };
 
