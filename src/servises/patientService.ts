@@ -1,11 +1,20 @@
 import patientData from '../../data/patients.js';
-import { Patient } from '../types.js';
+import { NonSensitivePatientEntry, Patient } from '../types.js';
 
 const patients: Patient[] = patientData;
 
-
-const getPatients = () => {
+const getPatients = (): Patient[] => {
   return patients;
+};
+
+const getNonSensitivePatientEntries = (): NonSensitivePatientEntry[] => {
+  return patients.map(({ id, dateOfBirth, name, occupation, gender }) => ({
+    id,
+    name,
+    dateOfBirth,
+    gender,
+    occupation
+  }));
 };
 
 const addPatient = () => {
@@ -14,5 +23,6 @@ const addPatient = () => {
 
 export default {
   getPatients,
+  getNonSensitivePatientEntries,
   addPatient
 };
