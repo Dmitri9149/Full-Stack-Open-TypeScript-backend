@@ -49,7 +49,7 @@ const parseGender = (gender: unknown): Gender => {
   return gender;
 };
 
-const isGender = (str: string): str is Gender => {
-  return ['male', 'female', 'other'].includes(str);
+const isGender = (param: string): param is Gender => {
+  return Object.values(Gender).map(v => v.toString()).includes(param);
 };
 
