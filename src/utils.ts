@@ -1,4 +1,4 @@
-import { NewPatientEntry } from './types.js';
+import { NewPatientEntry, Gender } from './types.js';
 
 export const toNewPatientEntry = (object: unknown): NewPatientEntry => {
   if ( !object || typeof object !== 'object' ) {
@@ -10,7 +10,7 @@ export const toNewPatientEntry = (object: unknown): NewPatientEntry => {
         name: parseTextField(object.name), // fake the return value
         dateOfBirth: parseDate(object.dateOfBirth),
         ssn: parseTextField(object.ssn),
-        gender: parseTextField(object.gender),
+        gender: parseGender(object.gender),
         occupation: parseTextField(object.occupation)
     };
     return newEntry;
@@ -41,3 +41,15 @@ const parseDate = (date: unknown): string => {
   }
   return date;
 };
+
+const parseGender = (gender: unknown): Gender => {
+  if (!gender || !isString(gender) || !isGender(gender)) {
+      throw new Error('Incorrect or missing weather: ' + gender);
+  }
+  return gender;
+};
+
+const isGender = (str: string): str is Gender => {
+  return ['male', 'female', 'other'].includes(str);
+};
+
