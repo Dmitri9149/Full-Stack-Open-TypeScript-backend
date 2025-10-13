@@ -16,8 +16,6 @@ export interface Patient {
   occupation: string;
 }
 
-//export type NewPatientEntry = Omit<Patient, 'id'>;
-
 export type NewPatientEntry = z.infer<typeof NewEntrySchema>;
 
 export type NonSensitivePatientEntry = Omit<Patient, 'ssn'>;
