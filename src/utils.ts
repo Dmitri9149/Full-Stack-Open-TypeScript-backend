@@ -1,6 +1,6 @@
 import { NewPatientEntry } from './types.js';
 
-const toNewPatientEntry = (object: unknown): NewPatientEntry => {
+export const toNewPatientEntry = (object: unknown): NewPatientEntry => {
   if ( !object || typeof object !== 'object' ) {
     throw new Error('Incorrect or missing data');
   }
@@ -41,5 +41,3 @@ const parseDate = (date: unknown): string => {
   }
   return date;
 };
-
-export default toNewPatientEntry;
