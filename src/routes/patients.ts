@@ -20,6 +20,6 @@ router.post('/', (req, res) => {
     occupation,
   });
   res.json(addedEntry);
-})
+});
 
 export default router;
