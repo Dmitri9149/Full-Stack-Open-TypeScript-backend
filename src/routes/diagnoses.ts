@@ -1,5 +1,5 @@
 import express from 'express';
-import { Response } from 'express'
+import { Response } from 'express';
 import dignoseService from '../servises/diagnoseService.js';
 import { Diagnosis } from '../types.js';
 

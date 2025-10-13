@@ -1,5 +1,5 @@
 import express from 'express';
-import { Response } from 'express'
+import { Response } from 'express';
 import patientService from '../servises/patientService.js';
 import { NonSensitivePatientEntry } from '../types.js';
 
