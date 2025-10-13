@@ -1,3 +1,6 @@
+import { z } from 'zod';
+import { NewEntrySchema } from './utils.js';
+
 export interface Diagnosis {
   code: string;
   name: string;
@@ -13,7 +16,9 @@ export interface Patient {
   occupation: string;
 }
 
-export type NewPatientEntry = Omit<Patient, 'id'>;
+//export type NewPatientEntry = Omit<Patient, 'id'>;
+
+export type NewPatientEntry = z.infer<typeof NewEntrySchema>;
 
 export type NonSensitivePatientEntry = Omit<Patient, 'ssn'>;
 

@@ -1,5 +1,7 @@
 import { NewPatientEntry, Gender } from './types.js';
+import { z } from 'zod';
 
+/*
 export const toNewPatientEntry = (object: unknown): NewPatientEntry => {
   if ( !object || typeof object !== 'object' ) {
     throw new Error('Incorrect or missing data');
@@ -51,5 +53,19 @@ const parseGender = (gender: unknown): Gender => {
 
 const isGender = (param: string): param is Gender => {
   return Object.values(Gender).map(v => v.toString()).includes(param);
+};
+
+*/
+
+export const NewEntrySchema = z.object({
+  gender: z.enum(Gender),
+  name: z.string(),
+  dateOfBirth: z.string().date(),
+  occupation: z.string(),
+  ssn: z.string()
+});
+
+export const toNewPatientEntry = (object: unknown): NewPatientEntry => {
+  return NewEntrySchema.parse(object);
 };
 
