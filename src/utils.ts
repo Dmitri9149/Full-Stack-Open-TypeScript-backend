@@ -1,16 +1,21 @@
 import { NewPatientEntry } from './types.js';
 
 const toNewPatientEntry = (object: unknown): NewPatientEntry => {
-  console.log(object); // now object is no longer unused
-  const newEntry: NewPatientEntry = {
-      name: 'cloudy', // fake the return value
-      dateOfBirth: '2022-1-1',
-      ssn: '2022-1-1',
-      gender: 'male',
-      occupation: 'occupation'
-  };
-
-  return newEntry;
+  if ( !object || typeof object !== 'object' ) {
+    throw new Error('Incorrect or missing data');
+  }
+  if ('name' in object && 'dateOfBirth' in object && 'ssn' in object && 'gender' 
+    in object && 'occupation' in object) {
+    const newEntry: NewPatientEntry = {
+        name: parseTextField(object.name), // fake the return value
+        dateOfBirth: parseDate(object.dateOfBirth),
+        ssn: parseTextField(object.ssn),
+        gender: parseTextField(object.gender),
+        occupation: parseTextField(object.occupation)
+    };
+    return newEntry;
+  }
+  throw new Error('Incorrect data: some fields are missing');
 };
 
 const isString = (text: unknown): text is string => {
