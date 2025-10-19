@@ -1,6 +1,9 @@
 import { z } from 'zod';
 import { NewEntrySchema } from './utils.js';
 
+export interface Entry {
+}
+
 export interface Diagnosis {
   code: string;
   name: string;
@@ -14,11 +17,12 @@ export interface Patient {
   ssn: string;
   gender: Gender;
   occupation: string;
+  entries: Entry[];
 }
 
 export type NewPatientEntry = z.infer<typeof NewEntrySchema>;
 
-export type NonSensitivePatientEntry = Omit<Patient, 'ssn'>;
+export type NonSensitivePatientEntry = Omit<Patient, 'ssn' | 'entries'>;
 
 export enum Gender { 
   Male = 'male', Female = 'female', Other = 'other' 
