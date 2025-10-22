@@ -1,9 +1,7 @@
 import { NewPatientEntry, Gender, HealthCheckRating } from './types.js';
 import { z } from 'zod';
 
-export const CodeSchema = z.object({
-  code: z.string()
-})
+export const CodeSchema = z.string();
 
 export const DiagnosisSchema = z.object({
   code: CodeSchema,
@@ -16,14 +14,18 @@ export const BaseEntrySchema = z.object({
     description: z.string(),
     date: z.string(),
     specialist: z.string(),
-    diagnosisCodes: DiagnosisSchema
+    diagnosisCodes: z.array(z.string()).optional()
 });
 
 export const HealthCheckRatingSchema = z.enum(HealthCheckRating);
 
 export const HealthCheckEntrySchema  = z.object({
-  BaseEntrySchema,
-  type: "HealthCheck",
+  id: z.string(),
+  description: z.string(),
+  date: z.string(),
+  specialist: z.string(),
+  diagnosisCodes: z.array(z.string()).optional(),
+  type: z.string("HealthCheck"),
   healthCheckRating: HealthCheckRatingSchema,
 })
 
@@ -39,14 +41,23 @@ export const SickLeaveSchema = z.object({
 
 
 export const OccupationalHealthcareEntrySchema = z.object({
-  BaseEntrySchema,
-  type: "OccupationalHealthcare",
+  id: z.string(),
+  description: z.string(),
+  date: z.string(),
+  specialist: z.string(),
+  diagnosisCodes: z.array(z.string()).optional(),
+  type: z.string("OccupationalHealthcare"),
   employerName: z.string(),
   sickLeave: SickLeaveSchema.optional()
 });
 
 export const HospitalEntrySchema = z.object ({
-  type: "Hospital",
+  id: z.string(),
+  description: z.string(),
+  date: z.string(),
+  specialist: z.string(),
+  diagnosisCodes: z.array(z.string()).optional(),
+  type: z.string("Hospital"),
   discharge: DischargeSchema
 });
 
