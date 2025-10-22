@@ -1,5 +1,9 @@
 import { z } from 'zod';
-import { NewEntrySchema } from './utils.js';
+import { 
+  NewEntrySchema, BaseEntrySchema, HealthCheckEntrySchema, OccupationalHealthcareEntrySchema,
+  HospitalEntrySchema, EntryInfoSchema
+
+} from './utils.js';
 
 export interface Diagnosis {
   code: string;
@@ -38,13 +42,15 @@ export interface Patient {
 export type NonSensitivePatient = Omit<Patient, 'ssn' | 'entries'>;
 
 
-interface BaseEntry {
+export interface BaseEntry {
   id: string;
   description: string;
   date: string;
   specialist: string;
   diagnosisCodes?: Array<Diagnosis['code']>;
 }
+
+export type BaseEntryZ = z.infer<typeof BaseEntrySchema>;
 
 export enum HealthCheckRating {
   "Healthy" = 0,
@@ -53,12 +59,14 @@ export enum HealthCheckRating {
   "CriticalRisk" = 3
 }
 
-interface HealthCheckEntry extends BaseEntry {
+export interface HealthCheckEntry extends BaseEntry {
   type: "HealthCheck";
   healthCheckRating: HealthCheckRating;
-}
+};
 
-interface Discharge {
+export type HealthCheckEntryZ = z.infer<typeof HealthCheckEntrySchema>;
+
+export interface Discharge {
   date: string;
   criteria: string;
 }
@@ -68,21 +76,27 @@ export interface SickLeave {
   endDate: string;
 }
 
-interface OccupationalHealthcareEntry extends BaseEntry {
+export interface OccupationalHealthcareEntry extends BaseEntry {
   type: "OccupationalHealthcare";
   employerName: string;
   sickLeave?: SickLeave;
 }
 
-interface HospitalEntry extends BaseEntry {
+export type OccupationalHealthCheckEntryZ = z.infer<typeof OccupationalHealthcareEntrySchema>;
+
+export interface HospitalEntry extends BaseEntry {
   type: "Hospital";
   discharge: Discharge;
 }
+
+export type HospitalEntryZ = z.infer<typeof HospitalEntrySchema>;
 
 export type Entry =
   | HospitalEntry
   | OccupationalHealthcareEntry
   | HealthCheckEntry;
+
+export type EntryZ = z.infer<typeof EntryInfoSchema>;
 
 
 // Define special omit for unions
