@@ -1,6 +1,6 @@
 import { Patient, Gender } from '../src/types.js';
 
-export const patients: Patient[] = [
+const patientData: Patient[] = [
   {
     id: 'd2773336-f723-11e9-8f0b-362b9e155667',
     name: 'John McClane',
@@ -112,4 +112,4 @@ export const patients: Patient[] = [
   },
 ];
 
-export default patients;
+export default patientData;
