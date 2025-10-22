@@ -1,5 +1,4 @@
-import { NewPatientEntry, Gender, Entry, HospitalEntry, HealthCheckRating,  
-  OccupationalHealthcareEntry, HealthCheckEntry, Diagnosis, Discharge, SickLeave } from './types.js';
+import { NewPatientEntry, Gender, HealthCheckRating } from './types.js';
 import { z } from 'zod';
 
 export const CodeSchema = z.object({
@@ -51,7 +50,7 @@ export const HospitalEntrySchema = z.object ({
   discharge: DischargeSchema
 });
 
-export const entryInfoSchema = z.union([HospitalEntrySchema, 
+export const EntryInfoSchema = z.union([HospitalEntrySchema, 
   OccupationalHealthcareEntrySchema, HealthCheckEntrySchema])
 
 export const NewEntrySchema = z.object({
@@ -60,7 +59,7 @@ export const NewEntrySchema = z.object({
   dateOfBirth: z.string().date(),
   occupation: z.string(),
   ssn: z.string(),
-  entries: z.array(entryInfoSchema),
+  entries: z.array(EntryInfoSchema),
 });
 
 export const toNewPatientEntry = (object: unknown): NewPatientEntry => {
