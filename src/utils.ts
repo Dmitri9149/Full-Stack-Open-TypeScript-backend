@@ -14,17 +14,12 @@ export const BaseEntrySchema = z.object({
     description: z.string(),
     date: z.string(),
     specialist: z.string(),
-    diagnosisCodes: z.array(z.string()).optional()
+    diagnosisCodes: z.array(CodeSchema).optional()
 });
 
 export const HealthCheckRatingSchema = z.enum(HealthCheckRating);
 
-export const HealthCheckEntrySchema  = z.object({
-  id: z.string(),
-  description: z.string(),
-  date: z.string(),
-  specialist: z.string(),
-  diagnosisCodes: z.array(z.string()).optional(),
+export const HealthCheckEntrySchema  = BaseEntrySchema.extend({
   type: z.string("HealthCheck"),
   healthCheckRating: HealthCheckRatingSchema,
 })
@@ -40,23 +35,13 @@ export const SickLeaveSchema = z.object({
 })
 
 
-export const OccupationalHealthcareEntrySchema = z.object({
-  id: z.string(),
-  description: z.string(),
-  date: z.string(),
-  specialist: z.string(),
-  diagnosisCodes: z.array(z.string()).optional(),
+export const OccupationalHealthcareEntrySchema = BaseEntrySchema.extend({
   type: z.string("OccupationalHealthcare"),
   employerName: z.string(),
   sickLeave: SickLeaveSchema.optional()
 });
 
-export const HospitalEntrySchema = z.object ({
-  id: z.string(),
-  description: z.string(),
-  date: z.string(),
-  specialist: z.string(),
-  diagnosisCodes: z.array(z.string()).optional(),
+export const HospitalEntrySchema = BaseEntrySchema.extend ({
   type: z.string("Hospital"),
   discharge: DischargeSchema
 });
