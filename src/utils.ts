@@ -20,7 +20,7 @@ export const BaseEntrySchema = z.object({
 export const HealthCheckRatingSchema = z.enum(HealthCheckRating);
 
 export const HealthCheckEntrySchema  = BaseEntrySchema.extend({
-  type: z.string("HealthCheck"),
+  type: z.literal("HealthCheck"),
   healthCheckRating: HealthCheckRatingSchema,
 })
 
@@ -36,13 +36,13 @@ export const SickLeaveSchema = z.object({
 
 
 export const OccupationalHealthcareEntrySchema = BaseEntrySchema.extend({
-  type: z.string("OccupationalHealthcare"),
+  type: z.literal("OccupationalHealthcare"),
   employerName: z.string(),
   sickLeave: SickLeaveSchema.optional()
 });
 
 export const HospitalEntrySchema = BaseEntrySchema.extend ({
-  type: z.string("Hospital"),
+  type: z.literal("Hospital"),
   discharge: DischargeSchema
 });
 
