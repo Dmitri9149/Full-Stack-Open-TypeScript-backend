@@ -2,7 +2,7 @@ import express , { Request, Response, NextFunction } from 'express';
 import patientService from '../servises/patientService.js';
 import { NonSensitivePatientEntry } from '../types.js';
 //import { toNewPatientEntry } from '../utils.js';
-import { NewEntrySchema } from '../utils.js';
+import { NewEntrySchema, toEntry } from '../utils.js';
 
 import { z } from 'zod';
 import { NewPatientEntry, Patient } from '../types.js';
@@ -48,11 +48,10 @@ router.post('/', newPatientParser, (req: Request<unknown, unknown, NewPatientEnt
   res.json(addedEntry);
 });
 
-router.post('/:id/entries', (req, res)=> {
-
+router.post('/:id/entries', (req, res) => {
   try {
     const id = req.params.id;
-    const newEntry = req.body;
+    const newEntry = toEntry(req.body);
     const patient = patientService.addEntry(id, newEntry);
     if (patient) {
       res.json(patient);
