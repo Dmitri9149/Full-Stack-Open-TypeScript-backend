@@ -1,4 +1,4 @@
-import { NewPatientEntry, Gender, HealthCheckRating } from './types.js';
+import { NewPatientEntry, Gender, HealthCheckRating, EntryWithoutId } from './types.js';
 import { z } from 'zod';
 
 export const CodeSchema = z.string();
@@ -49,6 +49,14 @@ export const HospitalEntrySchema = BaseEntrySchema.extend ({
 export const EntryInfoSchema = z.union([HospitalEntrySchema, 
   OccupationalHealthcareEntrySchema, HealthCheckEntrySchema])
 
+export const EntryInfoSchemaWithoutId = z.union(
+  [
+    HospitalEntrySchema.omit({id: true}),
+    OccupationalHealthcareEntrySchema.omit({id:true}),
+    HealthCheckEntrySchema.omit({id:true})
+   ]
+)
+
 export const NewEntrySchema = z.object({
   gender: z.enum(Gender),
   name: z.string(),
@@ -60,6 +68,10 @@ export const NewEntrySchema = z.object({
 
 export const toNewPatientEntry = (object: unknown): NewPatientEntry => {
   return NewEntrySchema.parse(object);
+};
+
+export const toEntry = (object: unknown): EntryWithoutId => {
+  return EntryInfoSchemaWithoutId.parse(object)
 };
 
 
