@@ -48,6 +48,28 @@ router.post('/', newPatientParser, (req: Request<unknown, unknown, NewPatientEnt
   res.json(addedEntry);
 });
 
+router.post('/:id/entries', (req, res)=> {
+
+  try {
+    const id = req.params.id;
+    const newEntry = req.body;
+    const patient = patientService.addEntry(id, newEntry);
+    if (patient) {
+      res.json(patient);
+    }
+    else {
+      res.status(404).send({Error: "patient not found"});
+    }
+  } catch(error) {
+    if (error instanceof Error) {
+      res.status(400).send({Error: `${error.message}`});
+    }
+    else {
+      res.status(400).send({Error: "unknown error"});
+    }
+  }
+});
+
 router.use(errorMiddleware);
 
 export default router;
