@@ -1,7 +1,6 @@
 import express , { Request, Response, NextFunction } from 'express';
 import patientService from '../servises/patientService.js';
 import { NonSensitivePatientEntry } from '../types.js';
-//import { toNewPatientEntry } from '../utils.js';
 import { NewEntrySchema, toEntry } from '../utils.js';
 
 import { z } from 'zod';
