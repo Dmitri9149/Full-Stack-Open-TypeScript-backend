@@ -63,7 +63,7 @@ export const NewEntrySchema = z.object({
   dateOfBirth: z.string().date(),
   occupation: z.string(),
   ssn: z.string(),
-  entries: z.array(EntryInfoSchema),
+  entries: z.array(EntryInfoSchema).optional(),
 });
 
 export const toNewPatientEntry = (object: unknown): NewPatientEntry => {
