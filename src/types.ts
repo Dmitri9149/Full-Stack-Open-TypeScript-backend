@@ -6,12 +6,6 @@ import {
 
 } from './utils.js';
 
-export interface DiagnosisU {
-  code: string;
-  name: string;
-  latin?: string;
-}
-
 export type Diagnosis = z.infer<typeof DiagnosisSchema>;
 
 export interface Patient {
@@ -34,14 +28,6 @@ export enum Gender {
 
 export type NonSensitivePatient = Omit<Patient, 'ssn' | 'entries'>;
 
-export interface BaseEntryU {
-  id: string;
-  description: string;
-  date: string;
-  specialist: string;
-  diagnosisCodes?: Array<Diagnosis['code']>;
-}
-
 export type BaseEntry = z.infer<typeof BaseEntrySchema>;
 
 export enum HealthCheckRating {
@@ -50,11 +36,6 @@ export enum HealthCheckRating {
   "HighRisk" = 2,
   "CriticalRisk" = 3
 }
-
-export interface HealthCheckEntryU extends BaseEntryU {
-  type: "HealthCheck";
-  healthCheckRating: HealthCheckRating;
-};
 
 export type HealthCheckEntry = z.infer<typeof HealthCheckEntrySchema>;
 
@@ -68,25 +49,9 @@ export interface SickLeave {
   endDate: string;
 }
 
-export interface OccupationalHealthcareEntryU extends BaseEntryU {
-  type: "OccupationalHealthcare";
-  employerName: string;
-  sickLeave?: SickLeave;
-}
-
 export type OccupationalHealthcareEntry = z.infer<typeof OccupationalHealthcareEntrySchema>;
 
-export interface HospitalEntryU extends BaseEntryU {
-  type: "Hospital";
-  discharge: Discharge;
-}
-
 export type HospitalEntry = z.infer<typeof HospitalEntrySchema>;
-
-export type EntryU =
-  | HospitalEntryU
-  | OccupationalHealthcareEntryU
-  | HealthCheckEntryU;
 
 export type Entry = z.infer<typeof EntryInfoSchema>;
 
