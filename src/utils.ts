@@ -30,8 +30,8 @@ export const DischargeSchema = z.object({
 })
 
 export const SickLeaveSchema = z.object({
-  startDate: z.string(),
-  endDate: z.string()
+  startDate: z.string().date(),
+  endDate: z.string().date()
 })
 
 
