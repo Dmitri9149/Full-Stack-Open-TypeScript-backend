@@ -1,9 +1,7 @@
 import { v1 as uuid } from 'uuid';
 
-import patientData from '../../data/patients.js';
+import { patients } from '../../data/patients.js';
 import { NonSensitivePatientEntry, NewPatientEntry, Patient, EntryWithoutId } from '../types.js';
-
-const patients: Patient[] = patientData;
 
 const getPatients = (): Patient[] => {
   return patients;
@@ -22,9 +20,9 @@ const getNonSensitivePatientEntries = (): NonSensitivePatientEntry[] => {
 const addPatient = ( entry: NewPatientEntry ): Patient => {
   const newPatientEntry = {
     id: uuid(),
-    ...entry
+    ...entry, 
+    entries: []
   };
-
   patients.push(newPatientEntry);
   return newPatientEntry;
 };
@@ -34,8 +32,12 @@ const addEntry = ( id:string, entry: EntryWithoutId ): Patient | undefined=> {
     id: uuid(),
     ...entry
   };
-  const patient = patientData.find(patient => patient.id === id);
-  patient?.entries.push(newEntry);
+  let patient = patients.find(patient => patient.id === id);
+
+  if (patient) {
+    patient.entries.push(newEntry);
+  };
+
   return patient;
 };
 
