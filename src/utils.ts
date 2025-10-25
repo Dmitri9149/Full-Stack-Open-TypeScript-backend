@@ -12,7 +12,7 @@ export const DiagnosisSchema = z.object({
 export const BaseEntrySchema = z.object({
     id: z.string(),
     description: z.string(),
-    date: z.string(),
+    date: z.string().date(),
     specialist: z.string(),
     diagnosisCodes: z.array(CodeSchema).optional()
 });
@@ -25,7 +25,7 @@ export const HealthCheckEntrySchema  = BaseEntrySchema.extend({
 })
 
 export const DischargeSchema = z.object({
-  date: z.string(),
+  date: z.string().date(),
   criteria: z.string()
 })
 
