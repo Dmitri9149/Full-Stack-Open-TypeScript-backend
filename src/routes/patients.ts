@@ -38,7 +38,7 @@ router.post('/', newPatientParser, (req: Request<unknown, unknown, NewPatientEnt
   res.json(addedEntry);
 });
 
-const newEntryParser = (req: Request, _res: Response, next: NextFunction) => { 
+const idParser = (req: Request, _res: Response, next: NextFunction) => { 
   try {
     const maybeId = req.params.id;
     if (typeof maybeId === 'string') {
@@ -47,6 +47,9 @@ const newEntryParser = (req: Request, _res: Response, next: NextFunction) => {
   } catch (error: unknown) {
     next(error)
   }; 
+};
+
+const newEntryParser = (req: Request, _res: Response, next: NextFunction) => { 
   try {
     EntryInfoSchemaWithoutId.parse(req.body);
     next();
@@ -55,7 +58,7 @@ const newEntryParser = (req: Request, _res: Response, next: NextFunction) => {
   };
 };
 
-router.post('/:id/entries', newEntryParser, (req: Request< {id: string}, {}, EntryWithoutId>, res: Response<Patient>) => {
+router.post('/:id/entries', idParser, newEntryParser, (req: Request< {id: string}, {}, EntryWithoutId>, res: Response<Patient>) => {
     const id = req.params.id;
     const addedEntry = patientService.addEntry(id , req.body);
     res.json(addedEntry);
