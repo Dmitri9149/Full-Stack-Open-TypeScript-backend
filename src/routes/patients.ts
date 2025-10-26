@@ -58,7 +58,7 @@ const newEntryParser = (req: Request, _res: Response, next: NextFunction) => {
   };
 };
 
-router.post('/:id/entries', idParser, newEntryParser, (req: Request< {id: string}, {}, EntryWithoutId>, res: Response<Patient>) => {
+router.post('/:id/entries', idParser, newEntryParser, (req: Request< {id: string}, unknown, EntryWithoutId>, res: Response<Patient>) => {
     const id = req.params.id;
     const addedEntry = patientService.addEntry(id , req.body);
     res.json(addedEntry);
