@@ -1,18 +1,15 @@
 ### [Full Stack / Part 9 / TypeScript](https://fullstackopen.com/en/part9)    
 
 My solutions for the exercises     
-9.8 .. 9.14;    
-9.20 .. 9.30   
+9.8 .. 9.14 (backend);    
+9.21 .. 9.30 (backend/frontend)   
 of the course.    
 In the set of exercises it is need to develop    
 a backend for project called [Patientor](), which is a simple medical record application for doctors who handle diagnoses and basic health information of their patients.
 
-Run the project with 
-```
-npx tsx ./src/index.ts
-```
+Run the project with: 
 
-Or build with ( the script )  
+Build with ( the script )  
 ```
 npm run tsc
 ```
@@ -21,5 +18,10 @@ and run with ( the script )
 npm run start
 ```
 
-The solutions for 9.1 .. 9.7 and 9.15 .. 9.30 are in another repo.. 
+For some reasons there is no 
+```
+npm run dev
+```
+
+The solutions for 9.1 .. 9.7 and 9.15 .. 9.21 are in another repo. 
 
