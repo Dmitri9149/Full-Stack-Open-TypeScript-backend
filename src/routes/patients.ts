@@ -1,7 +1,7 @@
 import express , { Request, Response, NextFunction } from 'express';
 import patientService from '../servises/patientService.js';
 import { NonSensitivePatientEntry } from '../types.js';
-import { NewEntrySchema, toEntry } from '../utils.js';
+import { NewEntrySchema, toEntry, EntryInfoSchemaWithoutId } from '../utils.js';
 
 import { z } from 'zod';
 import { NewPatientEntry, Patient } from '../types.js';
@@ -33,6 +33,28 @@ const newPatientParser = (req: Request, _res: Response, next: NextFunction) => {
   }
 };
 
+router.post('/', newPatientParser, (req: Request<unknown, unknown, NewPatientEntry>, res: Response<Patient>) => {
+  const addedEntry = patientService.addPatient(req.body);
+  res.json(addedEntry);
+});
+
+const newEntryParser = (req: Request, _res: Response, next: NextFunction) => { 
+  try {
+    const maybeId = req.params.id;
+    if (typeof maybeId === 'string') {
+       next(); 
+    } else { throw Error("Invalid id")}; 
+  } catch (error: unknown) {
+    next(error)
+  }; 
+  try {
+    EntryInfoSchemaWithoutId.parse(req.body);
+    next();
+  } catch (error: unknown) {
+    next(error);
+  };
+};
+
 const errorMiddleware = (error: unknown, _req: Request, res: Response, next: NextFunction) => { 
   if (error instanceof z.ZodError) {
     res.status(400).send({ error: error.issues });
@@ -41,12 +63,8 @@ const errorMiddleware = (error: unknown, _req: Request, res: Response, next: Nex
   }
 };
 
-router.post('/', newPatientParser, (req: Request<unknown, unknown, NewPatientEntry>, res: Response<Patient>) => {
-  const addedEntry = patientService.addPatient(req.body);
-  res.json(addedEntry);
-});
-
-router.post('/:id/entries', (req, res) => {
+router.post('/:id/entries', newEntryParser, 
+  (req: Request< {id: string }, unknown, NewPatientEntry>, res: Response<Patient>) => {
   try {
     const id = req.params.id;
     const newEntry = toEntry(req.body);
@@ -66,6 +84,7 @@ router.post('/:id/entries', (req, res) => {
     }
   }
 });
+
 
 router.use(errorMiddleware);
 
