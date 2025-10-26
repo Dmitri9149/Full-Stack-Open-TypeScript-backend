@@ -1,7 +1,7 @@
 import express , { Request, Response, NextFunction } from 'express';
 import patientService from '../servises/patientService.js';
-import { NonSensitivePatientEntry } from '../types.js';
-import { NewEntrySchema, toEntry, EntryInfoSchemaWithoutId } from '../utils.js';
+import { NonSensitivePatientEntry, EntryWithoutId } from '../types.js';
+import { NewEntrySchema, EntryInfoSchemaWithoutId } from '../utils.js';
 
 import { z } from 'zod';
 import { NewPatientEntry, Patient } from '../types.js';
@@ -55,6 +55,12 @@ const newEntryParser = (req: Request, _res: Response, next: NextFunction) => {
   };
 };
 
+router.post('/:id/entries', newEntryParser, (req: Request< {id: string}, {}, EntryWithoutId>, res: Response<Patient>) => {
+    const id = req.params.id;
+    const addedEntry = patientService.addEntry(id , req.body);
+    res.json(addedEntry);
+});
+
 const errorMiddleware = (error: unknown, _req: Request, res: Response, next: NextFunction) => { 
   if (error instanceof z.ZodError) {
     res.status(400).send({ error: error.issues });
@@ -62,29 +68,6 @@ const errorMiddleware = (error: unknown, _req: Request, res: Response, next: Nex
     next(error);
   }
 };
-
-router.post('/:id/entries', newEntryParser, 
-  (req: Request< {id: string }, unknown, NewPatientEntry>, res: Response<Patient>) => {
-  try {
-    const id = req.params.id;
-    const newEntry = toEntry(req.body);
-    const patient = patientService.addEntry(id, newEntry);
-    if (patient) {
-      res.json(patient);
-    }
-    else {
-      res.status(404).send({Error: "patient not found"});
-    }
-  } catch(error) {
-    if (error instanceof Error) {
-      res.status(400).send({Error: `${error.message}`});
-    }
-    else {
-      res.status(400).send({Error: "unknown error"});
-    }
-  }
-});
-
 
 router.use(errorMiddleware);
 
