@@ -43,9 +43,9 @@ const idParser = (req: Request, _res: Response, next: NextFunction) => {
     const maybeId = req.params.id;
     if (typeof maybeId === 'string') {
        next(); 
-    } else { throw Error("Invalid id")}; 
+    } else { throw Error("Invalid id");}; 
   } catch (error: unknown) {
-    next(error)
+    next(error);
   }; 
 };
 

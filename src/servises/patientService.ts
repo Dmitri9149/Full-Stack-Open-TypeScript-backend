@@ -32,7 +32,7 @@ const addEntry = ( id:string, entry: EntryWithoutId ): Patient | undefined=> {
     id: uuid(),
     ...entry
   };
-  let patient = patients.find(patient => patient.id === id);
+  const patient = patients.find(patient => patient.id === id);
 
   if (patient) {
     patient.entries.push(newEntry);

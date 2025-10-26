@@ -7,7 +7,7 @@ export const DiagnosisSchema = z.object({
   code: CodeSchema,
   name: z.string(),
   latin: z.string().optional()
-})
+});
 
 export const BaseEntrySchema = z.object({
     id: z.string(),
@@ -22,17 +22,17 @@ export const HealthCheckRatingSchema = z.enum(HealthCheckRating);
 export const HealthCheckEntrySchema  = BaseEntrySchema.extend({
   type: z.literal("HealthCheck"),
   healthCheckRating: HealthCheckRatingSchema,
-})
+});
 
 export const DischargeSchema = z.object({
   date: z.string().date(),
   criteria: z.string()
-})
+});
 
 export const SickLeaveSchema = z.object({
   startDate: z.string().date(),
   endDate: z.string().date()
-})
+});
 
 
 export const OccupationalHealthcareEntrySchema = BaseEntrySchema.extend({
@@ -47,7 +47,7 @@ export const HospitalEntrySchema = BaseEntrySchema.extend ({
 });
 
 export const EntryInfoSchema = z.union([HospitalEntrySchema, 
-  OccupationalHealthcareEntrySchema, HealthCheckEntrySchema])
+  OccupationalHealthcareEntrySchema, HealthCheckEntrySchema]);
 
 export const EntryInfoSchemaWithoutId = z.union(
   [
@@ -55,7 +55,7 @@ export const EntryInfoSchemaWithoutId = z.union(
     OccupationalHealthcareEntrySchema.omit({id:true}),
     HealthCheckEntrySchema.omit({id:true})
    ]
-)
+);
 
 export const NewEntrySchema = z.object({
   gender: z.enum(Gender),
@@ -71,7 +71,7 @@ export const toNewPatientEntry = (object: unknown): NewPatientEntry => {
 };
 
 export const toEntry = (object: unknown): EntryWithoutId => {
-  return EntryInfoSchemaWithoutId.parse(object)
+  return EntryInfoSchemaWithoutId.parse(object);
 };
 
 
